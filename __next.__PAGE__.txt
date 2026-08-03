@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[21498,["/kalimati-2/_next/static/chunks/0os4r2b_q-rny.js","/kalimati-2/_next/static/chunks/0_xv4kdhgw0an.js"],"KalimatiApp"]
+3:I[84080,["/kalimati-2/_next/static/chunks/0os4r2b_q-rny.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/kalimati-2/_next/static/chunks/0_xv4kdhgw0an.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"nd6c_MAPLoY_VUjE4SW8q"}
+5:null
