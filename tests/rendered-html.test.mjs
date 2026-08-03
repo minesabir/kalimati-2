@@ -46,7 +46,7 @@ test("ships the installable offline app assets", async () => {
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(serviceWorker, /kalimati-v1/);
+  assert.match(serviceWorker, /kalimati-v2/);
   assert.match(serviceWorker, /offline\.html/);
   assert.match(offlinePage, /Your words are still here/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);

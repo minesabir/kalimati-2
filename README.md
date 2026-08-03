@@ -1,4 +1,4 @@
-# Kalimati
+# Kalimati 2
 
 Kalimati is a mobile-first Progressive Web App that introduces Arabic through
 short, joyful learning sessions. It combines native-device Arabic speech,
@@ -25,6 +25,12 @@ session workflow.
 Requirements: Node.js 22.13 or newer.
 
 Run npm install, then npm run dev. Open the local address shown in the terminal.
+
+## Live app
+
+Kalimati 2 is deployed as an installable PWA at
+<https://minesabir.github.io/kalimati-2/>. Every push to `main` publishes a new
+version automatically through GitHub Pages.
 
 ## Validation
 

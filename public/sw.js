@@ -1,11 +1,13 @@
-const CACHE_NAME = "kalimati-v1";
+const CACHE_NAME = "kalimati-v2";
+const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const appUrl = (path) => `${BASE_PATH}${path}`;
 const APP_SHELL = [
-  "/",
-  "/offline.html",
-  "/manifest.webmanifest",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/images/kalimati-mascot.png",
+  appUrl("/"),
+  appUrl("/offline.html"),
+  appUrl("/manifest.webmanifest"),
+  appUrl("/icon-192.png"),
+  appUrl("/icon-512.png"),
+  appUrl("/images/kalimati-mascot.png"),
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,10 +41,14 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(appUrl("/"), copy));
           return response;
         })
-        .catch(async () => (await caches.match("/")) || caches.match("/offline.html")),
+        .catch(
+          async () =>
+            (await caches.match(appUrl("/"))) ||
+            caches.match(appUrl("/offline.html")),
+        ),
     );
     return;
   }

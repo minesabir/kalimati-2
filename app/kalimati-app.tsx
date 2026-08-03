@@ -9,6 +9,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 type TabId = "home" | "learn" | "homework" | "library" | "progress";
 type ModuleId =
   | "letters"
@@ -358,16 +360,18 @@ export function KalimatiApp() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("kalimati-progress-v1");
-      if (saved) setState({ ...INITIAL_STATE, ...JSON.parse(saved) });
-    } catch {
-      // A fresh local profile is a safe fallback when browser storage is unavailable.
-    }
-    setHydrated(true);
+    const hydrationTimer = window.setTimeout(() => {
+      try {
+        const saved = window.localStorage.getItem("kalimati-progress-v1");
+        if (saved) setState({ ...INITIAL_STATE, ...JSON.parse(saved) });
+      } catch {
+        // A fresh local profile is a safe fallback when browser storage is unavailable.
+      }
+      setHydrated(true);
+    }, 0);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      navigator.serviceWorker.register(`${BASE_PATH}/sw.js`).catch(() => undefined);
     }
 
     const captureInstall = (event: Event) => {
@@ -375,7 +379,10 @@ export function KalimatiApp() {
       setInstallPrompt(event as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", captureInstall);
-    return () => window.removeEventListener("beforeinstallprompt", captureInstall);
+    return () => {
+      window.clearTimeout(hydrationTimer);
+      window.removeEventListener("beforeinstallprompt", captureInstall);
+    };
   }, []);
 
   useEffect(() => {
@@ -538,7 +545,7 @@ export function KalimatiApp() {
 
       <aside className="sidebar" aria-label="Main navigation">
         <button className="brand" type="button" onClick={() => goTo("home")} aria-label="Kalimati home">
-          <img src="/icon-192.png" alt="" width="52" height="52" />
+          <img src={`${BASE_PATH}/icon-192.png`} alt="" width="52" height="52" />
           <span>
             <strong>Kalimati</strong>
             <small lang="ar" dir="rtl">كَلِمَاتِي</small>
@@ -582,7 +589,7 @@ export function KalimatiApp() {
       <div className="app-stage">
         <header className="topbar">
           <button className="mobile-brand" type="button" onClick={() => goTo("home")}>
-            <img src="/icon-192.png" alt="" width="42" height="42" />
+            <img src={`${BASE_PATH}/icon-192.png`} alt="" width="42" height="42" />
             <span>Kalimati</span>
           </button>
           <div className="breadcrumb">
@@ -629,7 +636,10 @@ export function KalimatiApp() {
                 </div>
                 <div className="hero-art">
                   <div className="floating-word word-one"><span lang="ar" dir="rtl">كِتَاب</span><small>book</small></div>
-                  <img src="/images/kalimati-mascot.png" alt="A cheerful open book holding a pencil" />
+                  <img
+                    src={`${BASE_PATH}/images/kalimati-mascot.png`}
+                    alt="A cheerful open book holding a pencil"
+                  />
                   <div className="floating-word word-two"><span lang="ar" dir="rtl">قَلَم</span><small>pencil</small></div>
                 </div>
                 <div className="hero-progress" aria-label="Lesson 3 of 8"><span style={{ width: "37%" }} /></div>
