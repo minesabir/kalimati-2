@@ -29,8 +29,8 @@ Run npm install, then npm run dev. Open the local address shown in the terminal.
 ## Live app
 
 Kalimati 2 is deployed as an installable PWA at
-<https://minesabir.github.io/kalimati-2/>. Every push to `main` publishes a new
-version automatically through GitHub Pages.
+<https://minesabir.github.io/kalimati-2/>. The production-ready static build is
+published from the repository's `gh-pages` branch.
 
 ## Validation
 
